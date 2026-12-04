@@ -8,7 +8,7 @@ function App() {
     <main className="wrap">
       <header className="apphead">
         <span className="icon" aria-hidden="true" style={{ '--tint': "#f9eadc", '--tone': "#924329" }}>▤</span>
-        <div><h1>スライドパズルゲーム</h1><p>ピースを滑らせ、少ない手数でそろえる。</p></div>
+        <div><h1>インタラクティブパズルゲーム</h1><p>ピースを滑らせ、少ない手数でそろえる。</p></div>
       </header>
       <Puzzle />
     </main>
