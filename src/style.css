@@ -200,3 +200,15 @@ td input[type=number] { width: 4.5em; }
 .puzzle .blank { background: #15181d; border: 1px dashed #44474d; border-radius: 8px; }
 .puzzle-shell .stage .status { max-width: 460px; margin-inline: auto; }
 @media (max-width: 800px) { .puzzle-controls .metrics { margin: 0; } .puzzle-controls { grid-template-columns: minmax(0, 1fr); } }
+
+@media (min-width: 641px) {
+  .apphead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: clamp(20px, 2.5vw, 29px);
+  }
+  .head-controls { display: contents; }
+  .apphead .icon { grid-row: 1; grid-column: 1; align-self: start; margin-top: 5px; }
+  .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
+  .apphead > :last-child { grid-row: 1; grid-column: 2; }
+}
