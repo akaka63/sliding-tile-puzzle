@@ -76,30 +76,36 @@ export function Puzzle() {
     : hint !== null ? '「' + game.board[hint] + '」を動かすと、完成につながる手順を1手たどれます。'
     : game.moves ? '' : '空きマスの隣のピースを選んで動かします。矢印キーでも操作できます。';
 
-  return <section className="panel narrow stack">
-    <div className="row">
-      <Field label="難易度"><select value={game.size} onChange={event => reset(Number(event.target.value))}>
-        {[3, 4, 5].map(size => <option key={size} value={size}>{size} × {size}</option>)}
-      </select></Field>
-      <button className="primary" onClick={() => reset(game.size)}>シャッフル</button>
-      <button disabled={game.won} onClick={() => setHint(game.history.at(-1))}>ヒント</button>
-    </div>
-    <div className="metrics"><Metric label="経過時間">{formatTime(elapsed)}</Metric><Metric label="手数">{game.moves}</Metric></div>
-    <div ref={grid} className="puzzle" tabIndex={0} aria-label="スライドパズルの盤面"
-      style={{ gridTemplateColumns: 'repeat(' + game.size + ',minmax(0,1fr))' }}
-      onKeyDown={event => {
-        const offsets = { ArrowUp: -game.size, ArrowDown: game.size, ArrowLeft: -1, ArrowRight: 1 };
-        if (!(event.key in offsets)) return;
-        event.preventDefault();
-        move(game.blank + offsets[event.key]);
-      }}>
-      {game.board.map((piece, i) => {
-        if (!piece) return <div key={piece} className="blank" aria-label="空きマス" />;
-        const adjacent = neighbors(i, game.blank, game.size);
-        return <button key={piece} className={i === hint ? 'hint' : adjacent ? 'ready' : undefined}
-          aria-label={String(piece) + (i === hint ? '、ヒント' : '')} disabled={game.won || !adjacent} onClick={() => move(i)}>{piece}</button>;
-      })}
-    </div>
-    <p className="status" aria-live="polite">{status}</p>
-  </section>;
+  return <div className="split puzzle-shell">
+    <section className="panel stack puzzle-controls">
+      <h2>ゲーム設定</h2>
+      <div className="row">
+        <Field label="難易度"><select value={game.size} onChange={event => reset(Number(event.target.value))}>
+          {[3, 4, 5].map(size => <option key={size} value={size}>{size} × {size}</option>)}
+        </select></Field>
+        <button className="primary" onClick={() => reset(game.size)}>シャッフル</button>
+        <button disabled={game.won} onClick={() => setHint(game.history.at(-1))}>ヒント</button>
+      </div>
+      <div className="metrics"><Metric label="経過時間">{formatTime(elapsed)}</Metric><Metric label="手数">{game.moves}</Metric></div>
+    </section>
+    <section className="panel stage">
+      <h2>パズル盤</h2>
+      <div ref={grid} className="puzzle" tabIndex={0} aria-label="スライドパズルの盤面"
+        style={{ gridTemplateColumns: 'repeat(' + game.size + ',minmax(0,1fr))' }}
+        onKeyDown={event => {
+          const offsets = { ArrowUp: -game.size, ArrowDown: game.size, ArrowLeft: -1, ArrowRight: 1 };
+          if (!(event.key in offsets)) return;
+          event.preventDefault();
+          move(game.blank + offsets[event.key]);
+        }}>
+        {game.board.map((piece, i) => {
+          if (!piece) return <div key={piece} className="blank" aria-label="空きマス" />;
+          const adjacent = neighbors(i, game.blank, game.size);
+          return <button key={piece} className={i === hint ? 'hint' : adjacent ? 'ready' : undefined}
+            aria-label={String(piece) + (i === hint ? '、ヒント' : '')} disabled={game.won || !adjacent} onClick={() => move(i)}>{piece}</button>;
+        })}
+      </div>
+      <p className="status" aria-live="polite">{status}</p>
+    </section>
+  </div>;
 }

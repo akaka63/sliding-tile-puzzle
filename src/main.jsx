@@ -7,7 +7,10 @@ function App() {
   return <>
     <main className="wrap">
       <header className="apphead">
-        <span className="icon" aria-hidden="true" style={{ '--tint': "#f9eadc", '--tone': "#924329" }}>▤</span>
+        <div className="head-controls">
+          <span className="icon" aria-hidden="true">▤</span>
+          <a className="source-link" href="https://github.com/akaka63/sliding-tile-puzzle">GitHub</a>
+        </div>
         <div><h1>インタラクティブパズルゲーム</h1><p>ピースを滑らせ、少ない手数でそろえる。</p></div>
       </header>
       <Puzzle />
