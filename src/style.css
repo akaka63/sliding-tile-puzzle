@@ -212,3 +212,7 @@ td input[type=number] { width: 4.5em; }
   .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
   .apphead > :last-child { grid-row: 1; grid-column: 2; }
 }
+
+:root { background: #20152a; color: var(--ink); --accent: #ffc884; --surface: #302038; --well: color-mix(in srgb, #20152a 72%, #302038); --line: #503454; --soft-line: #503454; }
+
+main.wrap{max-width:960px}.apphead{background:linear-gradient(115deg,#4a2a4d,#251931)}.puzzle-shell{grid-template-columns:minmax(190px,.7fr) minmax(0,1.3fr);max-width:none}.puzzle-shell .stage{background:#34223c}.puzzle{background:#21172a;border-color:#6a4e6b}.puzzle button{background:#41324a;border-color:#66516d}.puzzle button.ready{background:#5b394c;color:#ffd3a0}.puzzle .blank{background:#271a2d}.puzzle-controls .field{flex:1 0 100%}@media(max-width:800px){.puzzle-shell{grid-template-columns:1fr}.puzzle-controls .field{flex:1 1 95px}}

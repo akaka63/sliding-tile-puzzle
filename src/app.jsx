@@ -29,6 +29,7 @@ function formatTime(milliseconds) {
 
 export function Puzzle() {
   const [game, setGame] = useState(() => shuffledPuzzle(3));
+  const original = useRef(game);
   const [elapsed, setElapsed] = useState(0);
   const [hint, setHint] = useState(null);
   const grid = useRef(null);
@@ -52,11 +53,12 @@ export function Puzzle() {
     return () => { clearInterval(interval); stopClock(); };
   }, [running]);
 
-  function reset(size) {
+  function reset(size, replay = false) {
+    if (!replay) original.current = shuffledPuzzle(size);
     clock.current = { past: 0, started: null };
     setElapsed(0);
     setHint(null);
-    setGame(shuffledPuzzle(size));
+    setGame(original.current);
   }
 
   function move(index) {
@@ -84,6 +86,7 @@ export function Puzzle() {
           {[3, 4, 5].map(size => <option key={size} value={size}>{size} × {size}</option>)}
         </select></Field>
         <button className="primary" onClick={() => reset(game.size)}>シャッフル</button>
+        <button disabled={!game.moves} onClick={() => reset(game.size, true)}>同じ盤面でやり直す</button>
         <button disabled={game.won} onClick={() => setHint(game.history.at(-1))}>ヒント</button>
       </div>
       <div className="metrics"><Metric label="経過時間">{formatTime(elapsed)}</Metric><Metric label="手数">{game.moves}</Metric></div>
